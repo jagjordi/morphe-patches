@@ -1,7 +1,7 @@
 # jagjordi Patches
 
 Patches for use with Morphe. The bundle contains four Flightradar24 patches, one CalTopo
-patch, one YouTube patch and one universal patch.
+patch, two YouTube patches and one universal patch.
 
 ## About
 
@@ -98,6 +98,26 @@ TV continues where the phone was, and tells an open video from one that was clos
 them the video starts from the beginning, and the entries are offered for the last video
 played until another one starts. The hooks were checked against YouTube 21.23.492.
 
+### Home audio Cast
+
+[yt-fifo](https://github.com/jagjordi/yt-fifo) is a self-hosted server that plays the audio of
+a video on Snapcast speakers. This patch puts it behind the Cast button of YouTube. With the
+URL of the server set, tapping the Cast button while a video is open shows two more entries:
+
+- Play on home audio interrupts what the server is playing, plays the audio of the video and
+  pauses it on the phone.
+- Queue on home audio adds the video to the queue of the server.
+
+A toast reports the title the server resolved, or its error message. A long press on the Cast
+button asks for the URL of the server, for example `http://192.168.1.10:8888`, and an empty
+URL turns the entries off again. Until a URL is set the Cast button behaves as in the
+unpatched app, apart from the long press. Plain `http://` servers work although YouTube does
+not allow cleartext traffic, because those requests are written to a socket directly.
+
+The patch is off by default, shares the Cast button list with TubeBeam Cast when both are
+applied, and finds the open video the same way, so the notes about the Morphe YouTube patches
+above apply here too.
+
 ### Bypass private DNS
 
 Universal patch. It installs a DNS-over-HTTPS resolver into every OkHttp client the app
@@ -124,6 +144,10 @@ original key is kept.
 `featureGroupId` (Unlock Desktop features): CalTopo feature group id to resolve the account
 to. Defaults to `desktop`, the highest personal tier; `pro`, `mobile` and `team-small` are
 offered as alternatives.
+
+`serverUrl` (Home audio Cast, optional): URL of the yt-fifo server to use until one is typed
+in the app. Left empty, the entries appear once a URL is set with a long press on the Cast
+button.
 
 `dohServer` (Bypass private DNS): IP address of the DNS-over-HTTPS resolver. Defaults to
 8.8.8.8, with 8.8.4.4, 1.1.1.1 and 1.0.0.1 offered as alternatives.
