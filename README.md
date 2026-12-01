@@ -1,7 +1,7 @@
 # jagjordi Patches
 
 Patches for use with Morphe. The bundle contains four Flightradar24 patches, one CalTopo
-patch and one universal patch.
+patch, one YouTube patch and one universal patch.
 
 ## About
 
@@ -76,6 +76,27 @@ provides the current flight, callsign, aircraft type and route while the aircraf
 flying; airport names, codes and time zones come from the airport list the app downloads.
 Arrival times are not available without the server. With an account signed in the server
 bookmarks are used as before, and bookmarks saved while logged out stay on the device.
+
+### TubeBeam Cast
+
+[TubeBeam](https://github.com/jagjordi/tubebeam) is a phone app that plays a YouTube link in
+SmartTube on an Android TV. This patch puts it behind the Cast button of YouTube, so a video
+can be sent without going through the share sheet. With TubeBeam installed, tapping the Cast
+button while a video is open shows three entries:
+
+- Send to TV plays the video on the TV and pauses it on the phone.
+- Queue on TV adds the video to the playback queue of SmartTube.
+- Cast to a device opens the Cast dialog of YouTube.
+
+The Cast button is also shown when no Cast device is on the network, because the TV does not
+have to be one. Without TubeBeam installed, or with no video open, the Cast button behaves as
+in the unpatched app. With several TVs set up, the TV picker of TubeBeam appears after the tap.
+
+The patch is off by default and works on its own. Applied together with the Morphe YouTube
+patches, it uses their video information, which adds the playback position to the link, so the
+TV continues where the phone was, and tells an open video from one that was closed. Without
+them the video starts from the beginning, and the entries are offered for the last video
+played until another one starts. The hooks were checked against YouTube 21.23.492.
 
 ### Bypass private DNS
 
