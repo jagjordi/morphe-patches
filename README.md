@@ -162,7 +162,7 @@ Automated builds for a non-rooted device are published by
 ## Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.29.0](https://github.com/jagjordi/morphe-patches/releases/tag/v1.29.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;7 patches total
+> **[v1.30.0-dev.1](https://github.com/jagjordi/morphe-patches/releases/tag/v1.30.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;8 patches total
 <details open>
 <summary>📦 Flightradar24&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>
@@ -182,7 +182,7 @@ Automated builds for a non-rooted device are published by
 </details>
 
 <details open>
-<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -192,6 +192,7 @@ Automated builds for a non-rooted device are published by
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
+| [Home audio Cast](#home-audio-cast) | Adds a yt-fifo server to the Cast button. yt-fifo plays the audio of a video on Snapcast speakers. With the URL of the server set, tapping the Cast button while a video is open offers to play the video on home audio or to add it to the queue, next to the usual Cast dialog. A long press on the Cast button asks for the URL. | • yt-fifo server URL |
 | [TubeBeam Cast](#tubebeam-cast) | Adds TubeBeam to the Cast button. With the TubeBeam app installed, tapping the Cast button while a video is open offers to send the video to SmartTube on an Android TV or to add it to the queue of the TV, next to the usual Cast dialog. The Cast button is also shown when no Cast device is on the network. |  |
 
 </details>
