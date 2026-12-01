@@ -1,3 +1,9 @@
+## [1.30.0](https://github.com/jagjordi/morphe-patches/compare/v1.29.0...v1.30.0) (2026-12-01)
+
+### ✨ New Features
+
+* **youtube:** add Home audio Cast patch ([84b0f0c](https://github.com/jagjordi/morphe-patches/commit/84b0f0c187ad34701f11a1f781600bd72cf6611d))
+
 ## [1.30.0-dev.1](https://github.com/jagjordi/morphe-patches/compare/v1.29.0...v1.30.0-dev.1) (2026-12-01)
 
 ### ✨ New Features
