@@ -17,7 +17,7 @@ import java.util.List;
 /**
  * Hooks of the Cast button of YouTube, shared by the patches that add their own targets to it.
  *
- * Tapping the Cast button while a video is open shows a short list with the entries of every
+ * Tapping the Cast button while a video is open shows a short list with one entry for every
  * target that is patched in and set up ({@link TubeBeamCast}, {@link HomeAudioCast}), followed
  * by an entry for the Cast dialog of the app. With no such target, or with no video open, the
  * Cast button behaves as it does in the unpatched app.
@@ -33,20 +33,24 @@ public final class CastButton {
     private static final String MORPHE_VIDEO_INFORMATION =
             "app.morphe.extension.youtube.patches.VideoInformation";
 
-    /** An entry of the Cast button list or of the video menu. */
+    /** An entry of the Cast button list or of the video menu: one per target. */
     static final class Entry {
-        /** Stable name of the action, which the video menu items carry. */
+        /** Stable name of the target, which the video menu items carry. */
         final String key;
         final String label;
         /** Value of the icon enum of the app, for the video menu. */
         final int icon;
+        /** Plays the video on the target. Run by a tap. */
         final Runnable action;
+        /** Adds the video to the queue of the target. Run by a long press. Can be null. */
+        final Runnable longPressAction;
 
-        Entry(String key, String label, int icon, Runnable action) {
+        Entry(String key, String label, int icon, Runnable action, Runnable longPressAction) {
             this.key = key;
             this.label = label;
             this.icon = icon;
             this.action = action;
+            this.longPressAction = longPressAction;
         }
     }
 
@@ -172,25 +176,38 @@ public final class CastButton {
             if (entries.isEmpty()) {
                 return false;
             }
-            entries.add(new Entry("cast", "Cast to a device", 0, openCastDialog));
+            entries.add(new Entry("cast", "Cast to a device", 0, openCastDialog, null));
 
             CharSequence[] labels = new CharSequence[entries.size()];
             for (int i = 0; i < labels.length; i++) {
                 labels[i] = entries.get(i).label;
             }
-            new AlertDialog.Builder(activity)
-                    .setItems(labels, (dialog, which) -> {
-                        try {
-                            entries.get(which).action.run();
-                        } catch (Throwable t) {
-                            Log.w(TAG, "Entry failed: " + labels[which], t);
-                        }
-                    })
-                    .show();
+            AlertDialog dialog = new AlertDialog.Builder(activity)
+                    .setItems(labels, (clicked, which) -> run(entries.get(which).action, labels[which]))
+                    .create();
+            // A long press on a target adds the video to its queue instead of playing it.
+            dialog.getListView().setOnItemLongClickListener((parent, view, position, id) -> {
+                Runnable longPressAction = entries.get(position).longPressAction;
+                if (longPressAction == null) {
+                    return false;
+                }
+                dialog.dismiss();
+                run(longPressAction, labels[position]);
+                return true;
+            });
+            dialog.show();
             return true;
         } catch (Throwable t) {
             Log.w(TAG, "Could not show the list", t);
             return false;
+        }
+    }
+
+    private static void run(Runnable action, CharSequence label) {
+        try {
+            action.run();
+        } catch (Throwable t) {
+            Log.w(TAG, "Entry failed: " + label, t);
         }
     }
 
