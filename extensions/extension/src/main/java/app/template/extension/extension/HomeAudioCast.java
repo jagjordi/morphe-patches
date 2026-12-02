@@ -86,9 +86,8 @@ public final class HomeAudioCast {
         if (!isAvailable(context)) {
             return;
         }
-        entries.add(new CastButton.Entry("home_audio_play", "Play on home audio", CastVideoMenu.ICON_SPEAKER,
-                () -> send(context, videoId, true, fromPlayer)));
-        entries.add(new CastButton.Entry("home_audio_queue", "Queue on home audio", CastVideoMenu.ICON_QUEUE_MUSIC,
+        entries.add(new CastButton.Entry("home_audio", "Play on home audio", CastVideoMenu.ICON_VOLUME_UP,
+                () -> send(context, videoId, true, fromPlayer),
                 () -> send(context, videoId, false, fromPlayer)));
     }
 

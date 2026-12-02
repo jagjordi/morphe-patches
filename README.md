@@ -82,10 +82,10 @@ bookmarks are used as before, and bookmarks saved while logged out stay on the d
 [TubeBeam](https://github.com/jagjordi/tubebeam) is a phone app that plays a YouTube link in
 SmartTube on an Android TV. This patch puts it behind the Cast button of YouTube, so a video
 can be sent without going through the share sheet. With TubeBeam installed, tapping the Cast
-button while a video is open shows three entries:
+button while a video is open shows a short list:
 
-- Send to TV plays the video on the TV and pauses it on the phone.
-- Queue on TV adds the video to the playback queue of SmartTube.
+- Play on TV plays the video on the TV and pauses it on the phone. A long press on the entry
+  adds the video to the playback queue of SmartTube instead.
 - Cast to a device opens the Cast dialog of YouTube.
 
 The Cast button is also shown when no Cast device is on the network, because the TV does not
@@ -102,11 +102,11 @@ played until another one starts. The hooks were checked against YouTube 21.23.49
 
 [yt-fifo](https://github.com/jagjordi/yt-fifo) is a self-hosted server that plays the audio of
 a video on Snapcast speakers. This patch puts it behind the Cast button of YouTube. With the
-URL of the server set, tapping the Cast button while a video is open shows two more entries:
+URL of the server set, the list of the Cast button gets one more entry:
 
 - Play on home audio interrupts what the server is playing, plays the audio of the video and
-  pauses it on the phone.
-- Queue on home audio adds the video to the queue of the server.
+  pauses it on the phone. A long press on the entry adds the video to the queue of the server
+  instead.
 
 A toast reports the title the server resolved, or its error message. A long press on the Cast
 button asks for the URL of the server, for example `http://192.168.1.10:8888`, and an empty
@@ -120,14 +120,15 @@ above apply here too.
 
 ### Video menu entries
 
-Both Cast patches also add their entries to the menu of a video in a list, the sheet behind
-the three dots of a video in the feed, in search results and next to the player, placed after
-Share. There the video is sent from the start and playback on the phone is not paused, as the
-video picked is not the one playing. This part needs the Morphe YouTube patches with their
-native queue ("Play next in queue" in the same menu): the app builds the menu from a protobuf
-model, Morphe already replaces that model and routes the clicks, and the entries are added
-through those two extension methods. Without them the patches log a warning while patching
-and only the Cast button gets the entries.
+Both Cast patches also add their entry to the menu of a video in a list, the sheet behind the
+three dots of a video in the feed, in search results and next to the player, at the end of the
+menu. A tap plays the video and a long press queues it, as in the Cast button list. There the
+video is sent from the start and playback on the phone is not paused, as the video picked is
+not the one playing. This part needs the Morphe YouTube patches with their native queue ("Play
+next in queue" in the same menu): the app builds the menu from a protobuf model, Morphe
+already replaces that model, routes the clicks and keeps track of the open sheet, and the
+entries are added through that. Without them the patches log a warning while patching and
+only the Cast button gets the entries.
 
 ### Bypass private DNS
 

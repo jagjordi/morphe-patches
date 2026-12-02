@@ -46,9 +46,8 @@ public final class TubeBeamCast {
         if (!isAvailable(context)) {
             return;
         }
-        entries.add(new CastButton.Entry("tubebeam_send", "Send to TV", CastVideoMenu.ICON_TV,
-                () -> sendToTv(context, videoId, false, fromPlayer)));
-        entries.add(new CastButton.Entry("tubebeam_queue", "Queue on TV", CastVideoMenu.ICON_ADD_TO_REMOTE_QUEUE,
+        entries.add(new CastButton.Entry("tubebeam", "Play on TV", CastVideoMenu.ICON_TV,
+                () -> sendToTv(context, videoId, false, fromPlayer),
                 () -> sendToTv(context, videoId, true, fromPlayer)));
     }
 

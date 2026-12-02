@@ -20,7 +20,8 @@ val tubeBeamCastPatch = bytecodePatch(
     name = "TubeBeam Cast",
     description = "Adds TubeBeam to the Cast button. With the TubeBeam app installed, tapping " +
         "the Cast button while a video is open offers to send the video to SmartTube on an " +
-        "Android TV or to add it to the queue of the TV, next to the usual Cast dialog. The " +
+        "Android TV, or with a long press to add it to the queue of the TV, next to the usual " +
+        "Cast dialog. The " +
         "Cast button is also shown when no Cast device is on the network.",
     default = false,
 ) {

@@ -29,7 +29,8 @@ val homeAudioCastPatch = bytecodePatch(
     name = "Home audio Cast",
     description = "Adds a yt-fifo server to the Cast button. yt-fifo plays the audio of a " +
         "video on Snapcast speakers. With the URL of the server set, tapping the Cast button " +
-        "while a video is open offers to play the video on home audio or to add it to the " +
+        "while a video is open offers to play the video on home audio, or with a long press to " +
+        "add it to the " +
         "queue, next to the usual Cast dialog. A long press on the Cast button asks for the URL.",
     default = false,
 ) {
