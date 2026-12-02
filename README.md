@@ -118,6 +118,17 @@ The patch is off by default, shares the Cast button list with TubeBeam Cast when
 applied, and finds the open video the same way, so the notes about the Morphe YouTube patches
 above apply here too.
 
+### Video menu entries
+
+Both Cast patches also add their entries to the menu of a video in a list, the sheet behind
+the three dots of a video in the feed, in search results and next to the player, placed after
+Share. There the video is sent from the start and playback on the phone is not paused, as the
+video picked is not the one playing. This part needs the Morphe YouTube patches with their
+native queue ("Play next in queue" in the same menu): the app builds the menu from a protobuf
+model, Morphe already replaces that model and routes the clicks, and the entries are added
+through those two extension methods. Without them the patches log a warning while patching
+and only the Cast button gets the entries.
+
 ### Bypass private DNS
 
 Universal patch. It installs a DNS-over-HTTPS resolver into every OkHttp client the app
@@ -162,7 +173,7 @@ Automated builds for a non-rooted device are published by
 ## Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.30.0](https://github.com/jagjordi/morphe-patches/releases/tag/v1.30.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;8 patches total
+> **[v1.31.0-dev.1](https://github.com/jagjordi/morphe-patches/releases/tag/v1.31.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;8 patches total
 <details open>
 <summary>📦 Flightradar24&nbsp;&nbsp;•&nbsp;&nbsp;4 patches</summary>
 <br>

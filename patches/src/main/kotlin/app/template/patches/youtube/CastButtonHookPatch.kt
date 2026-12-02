@@ -104,10 +104,35 @@ val VideoStageVideoIdFingerprint = Fingerprint(
     },
 )
 
+private const val MENU_HELPER = "Lapp/template/extension/extension/CastVideoMenu;"
+private const val MESSAGE_LITE = "Lcom/google/protobuf/MessageLite;"
+private const val MORPHE_FLYOUT_ACTIONS =
+    "Lapp/morphe/extension/youtube/patches/queue/QueueFlyoutActions;"
+
+// The Morphe YouTube patches replace the model of the menu of a video in a list to complete
+// their queue items. This extension method of theirs returns the model the app shows.
+val MorpheCompleteVideoMenuFingerprint = Fingerprint(
+    definingClass = MORPHE_FLYOUT_ACTIONS,
+    name = "completeQueueMenu",
+    returnType = MESSAGE_LITE,
+    parameters = listOf(MESSAGE_LITE),
+)
+
+// Extension method of the Morphe YouTube patches that every click on an item of that menu
+// passes through. A click runs what it returns in place of the command of the item.
+val MorpheVideoMenuItemActionFingerprint = Fingerprint(
+    definingClass = MORPHE_FLYOUT_ACTIONS,
+    name = "getPlaylistQueueAction",
+    returnType = "Ljava/lang/Runnable;",
+    parameters = listOf("Ljava/lang/Object;"),
+)
+
 // Hooks of the Cast button shared by the patches that add their own targets to it. Tapping
 // the button while a video is open shows the entries of the targets that are patched in and
 // set up, followed by an entry for the Cast dialog of the app. Each of those patches turns
 // its entries on in the extension, so this patch alone changes nothing the user can see.
+// The same entries are added to the menu of a video in a list when the Morphe YouTube patches
+// are applied as well, through two methods of their extension.
 val castButtonHookPatch = bytecodePatch(
     description = "Hooks the Cast button for the patches that add targets to it.",
 ) {
@@ -183,5 +208,44 @@ val castButtonHookPatch = bytecodePatch(
                 "invoke-static { v$videoIdRegister }, $HELPER->setVideoId(Ljava/lang/String;)V",
             )
         } ?: logger.warning("The video id hook was not found, the Morphe YouTube patches are needed to know the open video")
+
+        // The menu of a video in a list. The methods are only in the app when the Morphe
+        // patches with the native queue were applied before this patch.
+        val completeMenu = MorpheCompleteVideoMenuFingerprint.matchOrNull()
+        val itemAction = MorpheVideoMenuItemActionFingerprint.matchOrNull()
+        if (completeMenu == null || itemAction == null) {
+            logger.warning("The Morphe native queue patch was not found, the entries are not added to the menu of videos in lists")
+        } else {
+            // Every model the method returns goes through the extension, also the original.
+            completeMenu.method.apply {
+                instructions.withIndex()
+                    .filter { it.value.opcode == Opcode.RETURN_OBJECT }
+                    .map { it.index }
+                    .reversed()
+                    .forEach { returnIndex ->
+                        val register = getInstruction<OneRegisterInstruction>(returnIndex).registerA
+                        addInstructionsAtControlFlowLabel(
+                            returnIndex,
+                            """
+                                invoke-static/range { v$register .. v$register }, $MENU_HELPER->addItems(Ljava/lang/Object;)Ljava/lang/Object;
+                                move-result-object v$register
+                                check-cast v$register, $MESSAGE_LITE
+                            """,
+                        )
+                    }
+            }
+
+            itemAction.method.addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static/range { p0 .. p0 }, $MENU_HELPER->getItemAction(Ljava/lang/Object;)Ljava/lang/Runnable;
+                    move-result-object v0
+                    if-eqz v0, :not_a_cast_item
+                    return-object v0
+                    :not_a_cast_item
+                    nop
+                """,
+            )
+        }
     }
 }

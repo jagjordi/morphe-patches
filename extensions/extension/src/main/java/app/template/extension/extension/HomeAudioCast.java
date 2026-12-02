@@ -81,12 +81,15 @@ public final class HomeAudioCast {
         return isEnabled() && getServerUrl(context) != null;
     }
 
-    static void addEntries(Activity activity, String videoId, List<CastButton.Entry> entries) {
-        if (!isAvailable(activity)) {
+    static void addEntries(Context context, String videoId, boolean fromPlayer,
+                           List<CastButton.Entry> entries) {
+        if (!isAvailable(context)) {
             return;
         }
-        entries.add(new CastButton.Entry("Play on home audio", () -> send(activity, videoId, true)));
-        entries.add(new CastButton.Entry("Queue on home audio", () -> send(activity, videoId, false)));
+        entries.add(new CastButton.Entry("home_audio_play", "Play on home audio", CastVideoMenu.ICON_SPEAKER,
+                () -> send(context, videoId, true, fromPlayer)));
+        entries.add(new CastButton.Entry("home_audio_queue", "Queue on home audio", CastVideoMenu.ICON_QUEUE_MUSIC,
+                () -> send(context, videoId, false, fromPlayer)));
     }
 
     /**
@@ -178,8 +181,8 @@ public final class HomeAudioCast {
      * @param playNow true to interrupt what is playing and play this video right away, false to
      *                append it to the queue.
      */
-    private static void send(Activity activity, String videoId, boolean playNow) {
-        Context context = activity.getApplicationContext();
+    private static void send(Context caller, String videoId, boolean playNow, boolean fromPlayer) {
+        Context context = caller.getApplicationContext();
         String server = getServerUrl(context);
         if (server == null) {
             return;
@@ -187,8 +190,8 @@ public final class HomeAudioCast {
         String videoUrl = "https://www.youtube.com/watch?v=" + videoId;
 
         // The audio moves to the speakers, so the phone stops like it does when a Cast starts.
-        if (playNow) {
-            CastButton.pausePlayback(activity);
+        if (playNow && fromPlayer) {
+            CastButton.pausePlayback(context);
         }
 
         new Thread(() -> {

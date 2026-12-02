@@ -1,3 +1,9 @@
+## [1.31.0-dev.1](https://github.com/jagjordi/morphe-patches/compare/v1.30.0...v1.31.0-dev.1) (2026-12-02)
+
+### ✨ New Features
+
+* **youtube:** add the Cast target entries to the menu of videos in lists ([26831a8](https://github.com/jagjordi/morphe-patches/commit/26831a8abf9ca2faec6f3d873f2d4d8be944f041))
+
 ## [1.30.0](https://github.com/jagjordi/morphe-patches/compare/v1.29.0...v1.30.0) (2026-12-01)
 
 ### ✨ New Features
