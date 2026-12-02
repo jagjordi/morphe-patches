@@ -1,4 +1,4 @@
-## [1.32.0-dev.1](https://github.com/jagjordi/morphe-patches/compare/v1.31.0...v1.32.0-dev.1) (2026-12-02)
+## [1.32.0](https://github.com/jagjordi/morphe-patches/compare/v1.31.0...v1.32.0) (2026-12-02)
 
 ### ✨ New Features
 
