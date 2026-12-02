@@ -33,15 +33,34 @@ public final class CastButton {
     private static final String MORPHE_VIDEO_INFORMATION =
             "app.morphe.extension.youtube.patches.VideoInformation";
 
-    /** An entry of the list. */
+    /** An entry of the Cast button list or of the video menu. */
     static final class Entry {
+        /** Stable name of the action, which the video menu items carry. */
+        final String key;
         final String label;
+        /** Value of the icon enum of the app, for the video menu. */
+        final int icon;
         final Runnable action;
 
-        Entry(String label, Runnable action) {
+        Entry(String key, String label, int icon, Runnable action) {
+            this.key = key;
             this.label = label;
+            this.icon = icon;
             this.action = action;
         }
+    }
+
+    /**
+     * @param context    an activity where one is at hand, the application otherwise.
+     * @param fromPlayer true for the open video, which continues at its position and stops
+     *                   on the phone, false for a video picked from a list.
+     * @return the entries of every target that is patched in and set up.
+     */
+    static List<Entry> targetEntries(Context context, String videoId, boolean fromPlayer) {
+        List<Entry> entries = new ArrayList<>();
+        TubeBeamCast.addEntries(context, videoId, fromPlayer, entries);
+        HomeAudioCast.addEntries(context, videoId, fromPlayer, entries);
+        return entries;
     }
 
     /** Video id from the hook of this patch. Used when the Morphe patches are not in the app. */
@@ -149,13 +168,11 @@ public final class CastButton {
                 return false;
             }
 
-            List<Entry> entries = new ArrayList<>();
-            TubeBeamCast.addEntries(activity, videoId, entries);
-            HomeAudioCast.addEntries(activity, videoId, entries);
+            List<Entry> entries = targetEntries(activity, videoId, true);
             if (entries.isEmpty()) {
                 return false;
             }
-            entries.add(new Entry("Cast to a device", openCastDialog));
+            entries.add(new Entry("cast", "Cast to a device", 0, openCastDialog));
 
             CharSequence[] labels = new CharSequence[entries.size()];
             for (int i = 0; i < labels.length; i++) {
@@ -250,7 +267,7 @@ public final class CastButton {
         return null;
     }
 
-    private static Context currentApplication() throws Exception {
+    static Context currentApplication() throws Exception {
         return (Context) Class.forName("android.app.ActivityThread")
                 .getMethod("currentApplication")
                 .invoke(null);

@@ -41,33 +41,40 @@ public final class TubeBeamCast {
         return isEnabled() && isInstalled(context);
     }
 
-    static void addEntries(Activity activity, String videoId, List<CastButton.Entry> entries) {
-        if (!isAvailable(activity)) {
+    static void addEntries(Context context, String videoId, boolean fromPlayer,
+                           List<CastButton.Entry> entries) {
+        if (!isAvailable(context)) {
             return;
         }
-        entries.add(new CastButton.Entry("Send to TV", () -> sendToTv(activity, videoId, false)));
-        entries.add(new CastButton.Entry("Queue on TV", () -> sendToTv(activity, videoId, true)));
+        entries.add(new CastButton.Entry("tubebeam_send", "Send to TV", CastVideoMenu.ICON_TV,
+                () -> sendToTv(context, videoId, false, fromPlayer)));
+        entries.add(new CastButton.Entry("tubebeam_queue", "Queue on TV", CastVideoMenu.ICON_ADD_TO_REMOTE_QUEUE,
+                () -> sendToTv(context, videoId, true, fromPlayer)));
     }
 
-    private static void sendToTv(Activity activity, String videoId, boolean enqueue) {
+    private static void sendToTv(Context context, String videoId, boolean enqueue, boolean fromPlayer) {
         try {
             StringBuilder url = new StringBuilder("https://www.youtube.com/watch?v=").append(videoId);
             // A queued video starts from the beginning when its turn comes.
-            if (!enqueue) {
+            if (fromPlayer && !enqueue) {
                 long seconds = CastButton.currentVideoTimeMillis() / 1000;
                 if (seconds > 0) {
                     url.append("&t=").append(seconds);
                 }
             }
 
-            activity.startActivity(buildIntent(url.toString(), enqueue));
+            Intent intent = buildIntent(url.toString(), enqueue);
+            if (!(context instanceof Activity)) {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            }
+            context.startActivity(intent);
 
-            if (!enqueue) {
-                CastButton.pausePlayback(activity);
+            if (fromPlayer && !enqueue) {
+                CastButton.pausePlayback(context);
             }
         } catch (Throwable t) {
             Log.w(TAG, "Could not start TubeBeam", t);
-            Toast.makeText(activity, "Could not open TubeBeam", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, "Could not open TubeBeam", Toast.LENGTH_SHORT).show();
         }
     }
 
