@@ -1,3 +1,9 @@
+## [1.32.0](https://github.com/jagjordi/morphe-patches/compare/v1.31.0...v1.32.0) (2026-12-02)
+
+### ✨ New Features
+
+* **youtube:** one entry per Cast target, long press to queue ([d84c6e5](https://github.com/jagjordi/morphe-patches/commit/d84c6e50d51b286bd88502e52b538c33676a1c19))
+
 ## [1.31.0](https://github.com/jagjordi/morphe-patches/compare/v1.30.0...v1.31.0) (2026-12-02)
 
 ### ✨ New Features
